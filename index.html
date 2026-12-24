@@ -123,6 +123,31 @@
       .chip { flex: none; }
       @media (min-width: 720px) { .filters { flex-wrap: wrap; overflow: visible; padding-bottom: 0; } }
       .section-title .count { color: var(--accent); font-weight: 700; letter-spacing: 0; }
+      .section-title .fam-ico { display: inline-flex; color: var(--accent); flex: none; }
+      .families {
+        display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px;
+        scrollbar-width: none; -ms-overflow-style: none;
+      }
+      .families::-webkit-scrollbar { display: none; }
+      .family { flex: 0 0 236px; }
+      @media (min-width: 760px) {
+        .families { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; padding-bottom: 0; }
+        .family { flex: initial; }
+      }
+      .family {
+        display: flex; flex-direction: column; gap: 8px;
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 14px; text-decoration: none;
+        transition: transform .18s, border-color .18s, background .18s;
+      }
+      a.family:hover { border-color: #4a4354; background: var(--card-hi); transform: translateY(-2px); }
+      .family-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .family .ico { width: 40px; height: 40px; border-radius: 12px; }
+      .family strong {
+        font-size: .95rem; font-weight: 700; text-align: right;
+        direction: ltr; font-family: ui-monospace, "SFMono-Regular", Menlo, "Tajawal", monospace;
+      }
+      .family .desc { font-size: .8rem; color: var(--muted); line-height: 1.5; }
       .chip {
         font: inherit; font-size: .85rem; font-weight: 500;
         color: var(--muted); background: transparent;
@@ -261,6 +286,9 @@
         <div class="filters" id="filters" role="group" aria-label="تصفية الأدوات"></div>
       </div>
 
+      <h2 class="section-title">عائلات الأدوات</h2>
+      <div class="families" id="families"></div>
+
       <div id="content"><p class="loading">بتحمّل الأدوات…</p></div>
       <p class="empty" id="empty">مفيش أداة بالاسم ده. جرّب كلمة تانية.</p>
     </main>
@@ -302,7 +330,7 @@
           _default: '<rect x="4" y="4" width="16" height="16" rx="4"/>'
         };
 
-        var data = { categories: [], tools: [], files: [] };
+        var data = { categories: [], families: [], tools: [], files: [] };
         var state = { text: "", filter: "all" };
         var errors = { tools: null, files: null };
 
@@ -362,10 +390,36 @@
           "</div>";
         }
 
-        function sectionHTML(label, count, inner) {
-          return '<section class="group"><h2 class="section-title">' + esc(label) +
+        function sectionHTML(label, count, inner, iconName) {
+          var ico = iconName ? '<span class="fam-ico">' + svg(iconName, 16) + "</span>" : "";
+          return '<section class="group"><h2 class="section-title">' + ico + esc(label) +
             ' <span class="count">· ' + toArabic(count) + "</span></h2>" +
             '<div class="grid">' + inner + "</div></section>";
+        }
+
+        function famIconOf(cat) {
+          var fid = cat.family || cat.id;
+          var f = (data.families || []).filter(function (x) { return x.id === fid; })[0];
+          return f ? f.icon : "";
+        }
+
+        function renderFamilies() {
+          var box = el("families");
+          if (!box) return;
+          var fams = (data.families || []).filter(function (f) { return f && f.id && f.name; });
+          if (!fams.length) { box.hidden = true; return; }
+          box.hidden = false;
+          box.innerHTML = fams.map(function (f) {
+            var isLiveFam = f.status === "live";
+            var live = isLiveFam && !!f.url;
+            var inner = '<div class="family-top"><span class="ico">' + svg(f.icon, 20) + "</span>" +
+              (isLiveFam ? '<span class="pill live">شغالة</span>' : '<span class="pill dev">قيد التطوير</span>') + "</div>" +
+              "<strong>" + esc(f.name) + "</strong>" +
+              '<span class="desc">' + esc(f.desc || "") + "</span>";
+            return live
+              ? '<a class="family" href="' + esc(f.url) + '" target="_blank" rel="noopener">' + inner + "</a>"
+              : '<div class="family">' + inner + "</div>";
+          }).join("");
         }
 
         function errorHTML(title, detail) {
@@ -438,7 +492,7 @@
               });
               if (!vis.length) return;
               shown += vis.length;
-              html += sectionHTML(cat.label || cat.id, vis.length, vis.map(toolCard).join(""));
+              html += sectionHTML(cat.label || cat.id, vis.length, vis.map(toolCard).join(""), famIconOf(cat));
             });
 
             var orphans = (data.tools || []).filter(function (t) {
@@ -446,7 +500,7 @@
             });
             if (orphans.length) {
               shown += orphans.length;
-              html += sectionHTML("أدوات من غير قسم", orphans.length, orphans.map(toolCard).join(""));
+              html += sectionHTML("أدوات من غير قسم", orphans.length, orphans.map(toolCard).join(""), "hub");
             }
           }
 
@@ -495,6 +549,13 @@
             if (!d || !Array.isArray(d.tools)) throw new Error("no tools array");
             data.tools = cleanTools(d.tools);
             data.categories = Array.isArray(d.categories) ? d.categories.filter(function (c) { return c && c.id; }) : [];
+            data.families = Array.isArray(d.families) ? d.families.filter(function (f) { return f && f.id && f.name; }).map(function (f) {
+              return {
+                id: String(f.id), name: String(f.name), desc: f.desc ? String(f.desc) : "",
+                status: f.status === "live" ? "live" : "soon",
+                url: f.url ? String(f.url) : "", icon: f.icon ? String(f.icon) : ""
+              };
+            }) : [];
           }).catch(function (e) { errors.tools = e; });
 
           var pFiles = getJSON(FILES_URL).then(function (d) {
@@ -504,9 +565,11 @@
 
           Promise.all([pTools, pFiles]).then(function () {
             buildChips();
+            renderFamilies();
             render();
           }, function () {
             buildChips();
+            renderFamilies();
             render();
           });
         }
