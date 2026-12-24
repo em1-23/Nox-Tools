@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Bonheur+Royale&family=Edu+VIC+WA+NT+Hand:wght@400..700&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap');
+
+:root {
+  --BackgroundColor: #2f2f2f;
+  --Color: #ffffff;
+  --MainFamily: "Tajawal";
+  --SecoundFamily: "Edu VIC WA NT Hand";
+  --ThirdFamily: "Bonheur Royale";
+  --SecialColor:#fca311;
+}
+
+html {
+  background-color: var(--BackgroundColor);
+  color: var(--Color);
+  font-family: var(--MainFamily);
+  font-size: 15px;
+}
+
