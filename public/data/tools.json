@@ -1,8 +1,35 @@
 {
   "categories": [
-    { "id": "mine", "label": "أدواتي", "order": 1 },
-    { "id": "students", "label": "أدوات الطلاب والمدرسين", "order": 2 },
-    { "id": "dev", "label": "أدوات المبرمجين", "order": 3 }
+    {
+      "id": "mine",
+      "label": "أدواتي",
+      "order": 1
+    },
+    {
+      "id": "students",
+      "label": "أدوات الطلاب والمدرسين",
+      "order": 2
+    },
+    {
+      "id": "dev",
+      "label": "أدوات المبرمجين",
+      "order": 3
+    },
+    {
+      "id": "files",
+      "label": "أدوات الملفات",
+      "order": 4
+    },
+    {
+      "id": "images",
+      "label": "أدوات الصور",
+      "order": 5
+    },
+    {
+      "id": "video",
+      "label": "أدوات الفيديو",
+      "order": 6
+    }
   ],
   "tools": [
     {
@@ -136,6 +163,446 @@
       "type": "students",
       "status": "soon",
       "icon": "attendance"
+    },
+    {
+      "id": "grade-estimator",
+      "name": "Grade Estimator",
+      "desc": "حاسبة الدرجة المطلوبة للوصول لتقدير معين.",
+      "type": "students",
+      "status": "soon",
+      "icon": "percent"
+    },
+    {
+      "id": "unit-converter",
+      "name": "Unit Converter",
+      "desc": "تحويل وحدات الفيزياء والكيمياء.",
+      "type": "students",
+      "status": "soon",
+      "icon": "percent"
+    },
+    {
+      "id": "formula-sheet",
+      "name": "Formula Sheet",
+      "desc": "ورقة قوانين قابلة للبحث.",
+      "type": "students",
+      "status": "soon",
+      "icon": "paper"
+    },
+    {
+      "id": "periodic-table",
+      "name": "Periodic Table",
+      "desc": "جدول دوري تفاعلي بالعربي.",
+      "type": "students",
+      "status": "soon",
+      "icon": "book"
+    },
+    {
+      "id": "quiz-from-text",
+      "name": "Quiz from Text",
+      "desc": "توليد أسئلة اختيار من متعدد من نص.",
+      "type": "students",
+      "status": "soon",
+      "icon": "notebook"
+    },
+    {
+      "id": "revision-planner",
+      "name": "Revision Planner",
+      "desc": "خطة مراجعة قبل الامتحان بالأيام.",
+      "type": "students",
+      "status": "soon",
+      "icon": "calendar"
+    },
+    {
+      "id": "json-formatter",
+      "name": "JSON Formatter",
+      "desc": "تنسيق وفحص JSON وإظهار الأخطاء.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "code"
+    },
+    {
+      "id": "base64",
+      "name": "Base64",
+      "desc": "تشفير وفك تشفير Base64.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "code"
+    },
+    {
+      "id": "url-encoder",
+      "name": "URL Encoder",
+      "desc": "ترميز وفك ترميز الروابط.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "code"
+    },
+    {
+      "id": "regex-tester",
+      "name": "Regex Tester",
+      "desc": "تجربة التعبيرات النمطية مع تمييز المطابقات.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "code"
+    },
+    {
+      "id": "diff-checker",
+      "name": "Diff Checker",
+      "desc": "مقارنة نصين وإظهار الفروق.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "code"
+    },
+    {
+      "id": "uuid",
+      "name": "UUID",
+      "desc": "توليد معرفات UUID دفعة واحدة.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "hub"
+    },
+    {
+      "id": "hash-generator",
+      "name": "Hash Generator",
+      "desc": "توليد MD5 وSHA لكل نص أو ملف.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "code"
+    },
+    {
+      "id": "color-converter",
+      "name": "Color Converter",
+      "desc": "تحويل HEX/RGB/HSL وتوليد بالِت.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "pen"
+    },
+    {
+      "id": "css-gradient",
+      "name": "CSS Gradient",
+      "desc": "توليد تدرجات CSS جاهزة.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "pen"
+    },
+    {
+      "id": "box-shadow",
+      "name": "Box Shadow",
+      "desc": "توليد ظلال CSS بالسحب.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "pen"
+    },
+    {
+      "id": "minifier",
+      "name": "Minifier",
+      "desc": "تصغير HTML وCSS وJS.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "code"
+    },
+    {
+      "id": "markdown-preview",
+      "name": "Markdown Preview",
+      "desc": "معاينة Markdown مباشرة.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "paper"
+    },
+    {
+      "id": "cron-builder",
+      "name": "Cron Builder",
+      "desc": "بناء تعبير cron بالشرح.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "calendar"
+    },
+    {
+      "id": "timestamp",
+      "name": "Timestamp",
+      "desc": "تحويل التواريخ إلى Unix وبالعكس.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "calendar"
+    },
+    {
+      "id": "password-generator",
+      "name": "Password Generator",
+      "desc": "توليد كلمات مرور قوية.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "user"
+    },
+    {
+      "id": "jwt-decoder",
+      "name": "JWT Decoder",
+      "desc": "فك توكن JWT وفحص محتواه.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "code"
+    },
+    {
+      "id": "qr-generator",
+      "name": "QR Generator",
+      "desc": "توليد QR لأي رابط أو نص.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "hub"
+    },
+    {
+      "id": "svg-optimizer",
+      "name": "SVG Optimizer",
+      "desc": "تنظيف وتصغير ملفات SVG.",
+      "type": "dev",
+      "status": "soon",
+      "icon": "pen"
+    },
+    {
+      "id": "merge-pdf",
+      "name": "Merge PDF",
+      "desc": "دمج عدة PDF في ملف واحد.",
+      "type": "files",
+      "status": "soon",
+      "icon": "paper"
+    },
+    {
+      "id": "split-pdf",
+      "name": "Split PDF",
+      "desc": "تقسيم PDF لصفحات أو نطاقات.",
+      "type": "files",
+      "status": "soon",
+      "icon": "paper"
+    },
+    {
+      "id": "compress-pdf",
+      "name": "Compress PDF",
+      "desc": "ضغط PDF مع الحفاظ على الجودة.",
+      "type": "files",
+      "status": "soon",
+      "icon": "paper"
+    },
+    {
+      "id": "pdf-to-images",
+      "name": "PDF to Images",
+      "desc": "تحويل صفحات PDF لصور.",
+      "type": "files",
+      "status": "soon",
+      "icon": "paper"
+    },
+    {
+      "id": "images-to-pdf",
+      "name": "Images to PDF",
+      "desc": "تجميع صور في PDF واحد.",
+      "type": "files",
+      "status": "soon",
+      "icon": "paper"
+    },
+    {
+      "id": "excel-to-json",
+      "name": "Excel to JSON",
+      "desc": "تحويل Excel/CSV إلى JSON.",
+      "type": "files",
+      "status": "soon",
+      "icon": "paper"
+    },
+    {
+      "id": "csv-to-json",
+      "name": "CSV to JSON",
+      "desc": "تحويل CSV إلى JSON وبالعكس.",
+      "type": "files",
+      "status": "soon",
+      "icon": "paper"
+    },
+    {
+      "id": "bulk-rename",
+      "name": "Bulk Rename",
+      "desc": "إعادة تسمية ملفات كثيرة بنمط واحد.",
+      "type": "files",
+      "status": "soon",
+      "icon": "hub"
+    },
+    {
+      "id": "zip-maker",
+      "name": "ZIP Maker",
+      "desc": "ضغط ملفات في ZIP وفكها.",
+      "type": "files",
+      "status": "soon",
+      "icon": "paper"
+    },
+    {
+      "id": "file-hash",
+      "name": "File Hash",
+      "desc": "بصمة SHA-256 لأي ملف.",
+      "type": "files",
+      "status": "soon",
+      "icon": "code"
+    },
+    {
+      "id": "file-encrypt",
+      "name": "File Encrypt",
+      "desc": "تشفير ملف بكلمة سر وفك تشفيره.",
+      "type": "files",
+      "status": "soon",
+      "icon": "user"
+    },
+    {
+      "id": "image-compressor",
+      "name": "Image Compressor",
+      "desc": "ضغط الصور من غير ما تخسر جودة ظاهرة.",
+      "type": "images",
+      "status": "soon",
+      "icon": "pen"
+    },
+    {
+      "id": "image-resizer",
+      "name": "Image Resizer",
+      "desc": "تغيير مقاس الصورة بأبعاد دقيقة.",
+      "type": "images",
+      "status": "soon",
+      "icon": "pen"
+    },
+    {
+      "id": "image-converter",
+      "name": "Image Converter",
+      "desc": "تحويل بين PNG/JPG/WebP/AVIF.",
+      "type": "images",
+      "status": "soon",
+      "icon": "pen"
+    },
+    {
+      "id": "image-cropper",
+      "name": "Image Cropper",
+      "desc": "قص الصورة بأي نسبة.",
+      "type": "images",
+      "status": "soon",
+      "icon": "pen"
+    },
+    {
+      "id": "favicon-generator",
+      "name": "Favicon Generator",
+      "desc": "كل مقاسات الأيقونة من صورة واحدة.",
+      "type": "images",
+      "status": "soon",
+      "icon": "hub"
+    },
+    {
+      "id": "watermark",
+      "name": "Watermark",
+      "desc": "إضافة علامة مائية على الصور.",
+      "type": "images",
+      "status": "soon",
+      "icon": "pen"
+    },
+    {
+      "id": "color-picker",
+      "name": "Color Picker",
+      "desc": "استخراج الألوان من أي صورة.",
+      "type": "images",
+      "status": "soon",
+      "icon": "pen"
+    },
+    {
+      "id": "image-to-pdf",
+      "name": "Image to PDF",
+      "desc": "تحويل صورة أو أكثر إلى PDF.",
+      "type": "images",
+      "status": "soon",
+      "icon": "paper"
+    },
+    {
+      "id": "meme-maker",
+      "name": "Meme Maker",
+      "desc": "كتابة على الصور بأسلوب الميمز.",
+      "type": "images",
+      "status": "soon",
+      "icon": "pen"
+    },
+    {
+      "id": "collage",
+      "name": "Collage",
+      "desc": "تجميع صور في كولاج.",
+      "type": "images",
+      "status": "soon",
+      "icon": "pen"
+    },
+    {
+      "id": "video-trimmer",
+      "name": "Video Trimmer",
+      "desc": "قص مقطع من الفيديو في المتصفح.",
+      "type": "video",
+      "status": "soon",
+      "icon": "film"
+    },
+    {
+      "id": "video-compressor",
+      "name": "Video Compressor",
+      "desc": "ضغط الفيديو لحجم أصغر.",
+      "type": "video",
+      "status": "soon",
+      "icon": "film"
+    },
+    {
+      "id": "video-converter",
+      "name": "Video Converter",
+      "desc": "تحويل بين MP4/WebM/GIF.",
+      "type": "video",
+      "status": "soon",
+      "icon": "film"
+    },
+    {
+      "id": "extract-audio",
+      "name": "Extract Audio",
+      "desc": "استخراج الصوت من الفيديو.",
+      "type": "video",
+      "status": "soon",
+      "icon": "film"
+    },
+    {
+      "id": "frame-grabber",
+      "name": "Frame Grabber",
+      "desc": "لقط صور من لحظات في الفيديو.",
+      "type": "video",
+      "status": "soon",
+      "icon": "film"
+    },
+    {
+      "id": "video-speed",
+      "name": "Video Speed",
+      "desc": "تسريع أو تبطيء الفيديو.",
+      "type": "video",
+      "status": "soon",
+      "icon": "film"
+    },
+    {
+      "id": "srt-editor",
+      "name": "SRT Editor",
+      "desc": "تحرير الترجمة وتعديل توقيتها.",
+      "type": "video",
+      "status": "soon",
+      "icon": "paper"
+    },
+    {
+      "id": "subtitle-burner",
+      "name": "Subtitle Burner",
+      "desc": "حرق الترجمة على الفيديو.",
+      "type": "video",
+      "status": "soon",
+      "icon": "film"
+    },
+    {
+      "id": "aspect-ratio",
+      "name": "Aspect Ratio",
+      "desc": "تحويل 16:9 لـ9:16 و1:1.",
+      "type": "video",
+      "status": "soon",
+      "icon": "film"
+    },
+    {
+      "id": "thumbnail-maker",
+      "name": "Thumbnail Maker",
+      "desc": "تصميم صورة مصغرة للفيديو.",
+      "type": "video",
+      "status": "soon",
+      "icon": "pen"
     }
   ]
 }
