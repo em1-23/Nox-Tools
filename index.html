@@ -192,8 +192,19 @@
         * { transition: none !important; }
         .card:hover { transform: none; }
       }
+    
+      .files { display: grid; gap: 12px; }
+      .dataerr {
+        border: 1px dashed #fca31155; background: #fca3110d; color: #f6c176;
+        border-radius: var(--radius); padding: 14px 16px; font-size: .9rem;
+      }
+      .dataerr b { display: block; color: var(--accent); font-size: .95rem; margin-bottom: 4px; }
+      .loading { color: var(--muted); font-size: .9rem; padding: 24px 4px; }
+      .book-body .size { unicode-bidi: isolate; color: #8d8695; }
+
     </style>
   </head>
+
   <body>
     <header class="site-header">
       <div class="wrap">
@@ -206,7 +217,7 @@
             <span class="brand-sub">صندوق أدوات NOX</span>
           </span>
         </a>
-        <span class="count-chip" id="countChip">١٦ أداة</span>
+        <span class="count-chip" id="countChip">الأدوات</span>
       </div>
     </header>
 
@@ -224,191 +235,12 @@
         <div class="filters" role="group" aria-label="تصفية حسب الحالة">
           <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
           <button class="chip" data-filter="live" aria-pressed="false">شغالة</button>
-          <button class="chip" data-filter="dev" aria-pressed="false">قيد التطوير</button>
+          <button class="chip" data-filter="soon" aria-pressed="false">قيد التطوير</button>
         </div>
       </div>
 
-      <section class="group">
-      <h2 class="section-title">أدواتي</h2>
-      <div class="grid">
-        <article class="card" data-status="live" data-search="nox pomodoro مؤقت بومودورو مهام انتاجية تركيز تايمر">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span>
-            <span class="pill live">شغالة</span>
-          </div>
-          <h3>Nox Pomodoro</h3>
-          <p>مؤقت بومودورو مع مهام وتتبع إنجاز يومي.</p>
-          <div class="card-foot"><a class="open" href="https://nox-pomodoro.melngar650.workers.dev/" target="_blank" rel="noopener">افتح<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5H5v14h14v-10M13 11l7-7M15 3h6v6"/></svg></a></div>
-        </article>
-
-        <article class="card" data-status="live" data-search="nox whiteboard سبورة رسم تخطيط png pdf">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-            <span class="pill live">شغالة</span>
-          </div>
-          <h3>Nox Whiteboard</h3>
-          <p>سبورة رسم على المتصفح، بتنزيل PNG و PDF.</p>
-          <div class="card-foot"><a class="open" href="https://nox-whiteboard.melngar650.workers.dev/" target="_blank" rel="noopener">افتح<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5H5v14h14v-10M13 11l7-7M15 3h6v6"/></svg></a></div>
-        </article>
-
-        <article class="card" data-status="live" data-search="nox profile بورتفوليو محمود النجار مهارات اعمال">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
-            <span class="pill live">شغالة</span>
-          </div>
-          <h3>NOX Profile</h3>
-          <p>بورتفوليو: نبذة، مهارات، أعمال وتواصل.</p>
-          <div class="card-foot"><a class="open" href="https://noxprofile.vercel.app/" target="_blank" rel="noopener">افتح<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5H5v14h14v-10M13 11l7-7M15 3h6v6"/></svg></a></div>
-        </article>
-
-        <article class="card" data-status="live" data-search="nox code موقع شخصي بورتفوليو تاني">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>
-            <span class="pill live">شغالة</span>
-          </div>
-          <h3>NOX Code</h3>
-          <p>نسخة تانية من الموقع الشخصي بستايل مختلف.</p>
-          <div class="card-foot"><a class="open" href="https://the-n-ox.vercel.app/" target="_blank" rel="noopener">افتح<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5H5v14h14v-10M13 11l7-7M15 3h6v6"/></svg></a></div>
-        </article>
-
-        <article class="card" data-status="dev" data-search="nox films افلام كروت بحث">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 15h5M17 15h5"/></svg></span>
-            <span class="pill dev">قيد التطوير</span>
-          </div>
-          <h3>NOX Films</h3>
-          <p>واجهة تصفح أفلام بكروت وبحث وتفاصيل.</p>
-          <div class="card-foot"><span class="soon">لسه مش منشور</span></div>
-        </article>
-
-        <article class="card" data-status="dev" data-search="nox gym جيم تمارين برامج فورم">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span>
-            <span class="pill dev">قيد التطوير</span>
-          </div>
-          <h3>NOX Gym</h3>
-          <p>منصة جيم: برامج تمارين وطلب خطة مخصصة.</p>
-          <div class="card-foot"><span class="soon">لسه مش منشور</span></div>
-        </article>
-
-        <article class="card" data-status="dev" data-search="nox company system شركة صفحة تعريف">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg></span>
-            <span class="pill dev">قيد التطوير</span>
-          </div>
-          <h3>Nox Company</h3>
-          <p>صفحة تعريف بشركة في صفحة واحدة.</p>
-          <div class="card-foot"><span class="soon">لسه مش جاهزة</span></div>
-        </article>
-
-        <article class="card" data-status="dev" data-search="nox hub هب مركز ادوات">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>
-            <span class="pill dev">قيد التطوير</span>
-          </div>
-          <h3>NoxHub</h3>
-          <p>نسخة جديدة من مركز الأدوات، لسه في أولها.</p>
-          <div class="card-foot"><span class="soon">لسه مش منشور</span></div>
-        </article>
-
-        <article class="card" data-status="dev" data-search="ultron مساعد ذكاء اصطناعي محلي python">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01M9 17h6"/></svg></span>
-            <span class="pill dev">قيد التطوير</span>
-          </div>
-          <h3>Ultron</h3>
-          <p>مساعد ذكاء اصطناعي بيشتغل محلي على جهازك.</p>
-          <div class="card-foot"><span class="soon">بيشتغل محلي</span></div>
-        </article>
-
-      </section>
-
-      <section class="group">
-      <h2 class="section-title">أدوات الطلاب والمدرسين</h2>
-      <div class="grid">
-        <article class="card" data-status="dev" data-search="مفكرة الاخطاء الأخطاء غلطات مراجعة متباعدة mistakes">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11H4z"/><path d="M9 15l2 2 4-4"/></svg></span>
-            <span class="pill dev">قيد التطوير</span>
-          </div>
-          <h3>مفكرة الأخطاء</h3>
-          <p>سجّل غلطاتك وراجعها بفترات متباعدة.</p>
-          <div class="card-foot"><span class="soon">لسه مش منشور</span></div>
-        </article>
-
-        <article class="card" data-status="dev" data-search="حاسبة المعدل الموزون درجات تقدير نسبة grades">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span>
-            <span class="pill dev">قيد التطوير</span>
-          </div>
-          <h3>حاسبة المعدل الموزون</h3>
-          <p>نسبة موزونة ومتوسط وتقدير في ثانية.</p>
-          <div class="card-foot"><span class="soon">لسه مش منشور</span></div>
-        </article>
-
-        <article class="card" data-status="dev" data-search="بطاقات مراجعة فلاش كاردز سؤال وجواب flashcards">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/></svg></span>
-            <span class="pill dev">قيد التطوير</span>
-          </div>
-          <h3>بطاقات مراجعة</h3>
-          <p>بطاقات سؤال وجواب للمراجعة السريعة.</p>
-          <div class="card-foot"><span class="soon">لسه مش منشور</span></div>
-        </article>
-
-        <article class="card" data-status="dev" data-search="مؤقت امتحان باقسام أقسام وقت timer exam">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 5V2"/></svg></span>
-            <span class="pill dev">قيد التطوير</span>
-          </div>
-          <h3>مؤقت امتحان بأقسام</h3>
-          <p>امتحان بأقسام ووقت لكل قسم.</p>
-          <div class="card-foot"><span class="soon">لسه مش منشور</span></div>
-        </article>
-
-        <article class="card" data-status="dev" data-search="مولد جدول مذاكرة تخطيط اسبوعي planner">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-            <span class="pill dev">قيد التطوير</span>
-          </div>
-          <h3>مولّد جدول مذاكرة</h3>
-          <p>جدول أسبوعي متوازن على أولوياتك.</p>
-          <div class="card-foot"><span class="soon">لسه مش منشور</span></div>
-        </article>
-
-        <article class="card" data-status="dev" data-search="مولد ورقة امتحان اسئلة بنك اسئلة exam paper">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
-            <span class="pill dev">قيد التطوير</span>
-          </div>
-          <h3>مولّد ورقة امتحان</h3>
-          <p>ورقة امتحان جاهزة من بنك أسئلة.</p>
-          <div class="card-foot"><span class="soon">لسه مش منشور</span></div>
-        </article>
-
-        <article class="card" data-status="dev" data-search="سجل حضور ودرجات فصل غياب attendance">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 11h.01M13 11h.01M9 16h.01M13 16h.01"/></svg></span>
-            <span class="pill dev">قيد التطوير</span>
-          </div>
-          <h3>سجل حضور ودرجات</h3>
-          <p>حضور ودرجات الفصل في مكان واحد.</p>
-          <div class="card-foot"><span class="soon">لسه مش منشور</span></div>
-        </article>
-      </div>
-      </section>
-
+      <div id="content"><p class="loading">بتحمّل الأدوات…</p></div>
       <p class="empty" id="empty">مفيش أداة بالاسم ده. جرّب كلمة تانية.</p>
-
-      <h2 class="section-title">كتب الثانوية العامة</h2>
-      <div class="book">
-        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5V21h16"/></svg></span>
-        <div class="book-body">
-          <strong>أهداء فريق العمالقة — تمارين على المقالي ٣ ثانوي</strong>
-          <span>ملزمة PDF للثانوية العامة، تحميل مباشر.</span>
-        </div>
-        <a class="open" href="/PDFS/3rd-secondary-almaqali-exercises.pdf" download>تحميل<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></a>
-      </div>
     </main>
 
     <footer>
@@ -420,55 +252,212 @@
 
     <script>
       (function () {
-        var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
-        var groups = Array.prototype.slice.call(document.querySelectorAll(".group"));
-        var q = document.getElementById("q");
-        var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
-        var empty = document.getElementById("empty");
-        var countChip = document.getElementById("countChip");
-        var live = cards.filter(function (c) { return c.dataset.status === "live"; }).length;
-        var dev = cards.length - live;
+        "use strict";
 
-        var noun = (cards.length >= 3 && cards.length <= 10) ? " أدوات" : " أداة";
-        countChip.textContent = toArabic(cards.length) + noun + " · " + toArabic(live) + " شغالة";
+        var TOOLS_URL = "/data/tools.json";
+        var FILES_URL = "/data/files.json";
+
+        var ICONS = {
+          timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
+          pen: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+          user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
+          code: '<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>',
+          film: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 15h5M17 15h5"/>',
+          dumbbell: '<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
+          building: '<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/>',
+          hub: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+          robot: '<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01M9 17h6"/>',
+          notebook: '<path d="M4 4h11l5 5v11H4z"/><path d="M9 15l2 2 4-4"/>',
+          percent: '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+          cards: '<rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/>',
+          "exam-timer": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 5V2"/>',
+          calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+          paper: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+          attendance: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 11h.01M13 11h.01M9 16h.01M13 16h.01"/>',
+          book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5V21h16"/>',
+          _external: '<path d="M15 5H5v14h14v-10M13 11l7-7M15 3h6v6"/>',
+          _download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+          _default: '<rect x="4" y="4" width="16" height="16" rx="4"/>'
+        };
+
+        var data = { categories: [], tools: [], files: [] };
+        var state = { text: "", status: "all" };
+        var errors = { tools: null, files: null };
+
+        function el(id) { return document.getElementById(id); }
+
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+          });
+        }
+
+        function norm(s) {
+          return String(s == null ? "" : s).toLowerCase()
+            .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+            .replace(/[أإآٱ]/g, "ا")
+            .replace(/ى/g, "ي")
+            .replace(/ة/g, "ه")
+            .replace(/ؤ/g, "و")
+            .replace(/ئ/g, "ي")
+            .replace(/\s+/g, " ")
+            .trim();
+        }
+
+        function svg(name, size) {
+          var path = ICONS[name] || ICONS._default;
+          return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + "</svg>";
+        }
+
+        function isLive(t) { return t.status === "live" && !!t.url; }
+
+        function toolCard(t) {
+          var live = isLive(t);
+          var pill = live
+            ? '<span class="pill live">شغالة</span>'
+            : '<span class="pill dev">قيد التطوير</span>';
+          var foot = live
+            ? '<a class="open" href="' + esc(t.url) + '" target="_blank" rel="noopener">افتح' + svg("_external", 13) + "</a>"
+            : '<span class="soon">لسه مش منشور</span>';
+          return '<article class="card" data-status="' + (live ? "live" : "soon") + '">' +
+            '<div class="card-top"><span class="ico">' + svg(t.icon, 20) + "</span>" + pill + "</div>" +
+            "<h3>" + esc(t.name) + "</h3>" +
+            "<p>" + esc(t.desc) + "</p>" +
+            '<div class="card-foot">' + foot + "</div>" +
+          "</article>";
+        }
+
+        function fileRow(f) {
+          var size = f.size ? ' · <span class="size">' + esc(f.size) + "</span>" : "";
+          return '<div class="book">' +
+            '<span class="ico">' + svg("book", 22) + "</span>" +
+            '<div class="book-body"><strong>' + esc(f.name) + "</strong><span>" + esc(f.desc) + size + "</span></div>" +
+            '<a class="open" href="' + esc(f.url) + '" download>تحميل' + svg("_download", 13) + "</a>" +
+          "</div>";
+        }
+
+        function sectionHTML(label, inner) {
+          return '<section class="group"><h2 class="section-title">' + esc(label) + '</h2><div class="grid">' + inner + "</div></section>";
+        }
+
+        function errorHTML(title, detail) {
+          return '<div class="dataerr"><b>' + esc(title) + "</b>" + esc(detail) + "</div>";
+        }
+
+        function matches(text, item) {
+          if (!state.text) return true;
+          return norm(item.name + " " + item.desc + " " + item.id).indexOf(state.text) !== -1;
+        }
+
+        function render() {
+          var content = el("content");
+          var html = "";
+          var cats = (data.categories || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+          var known = {};
+          var shown = 0;
+
+          if (errors.tools) {
+            html += errorHTML("مش قادر أحمّل بيانات الأدوات", "الملف " + TOOLS_URL + " مش موجود أو فيه غلطة في الصيغة. الأدوات مش هتظهر لحد ما يتصلح.");
+          } else if (!cats.length) {
+            html += errorHTML("مفيش أقسام في البيانات", "ملف " + TOOLS_URL + " لازم يكون فيه categories وtools.");
+          } else {
+            cats.forEach(function (cat) {
+              if (!cat || !cat.id) return;
+              known[cat.id] = true;
+              var vis = (data.tools || []).filter(function (t) {
+                return t.type === cat.id && matches(state.text, t) &&
+                  (state.status === "all" || (isLive(t) ? "live" : "soon") === state.status);
+              });
+              if (!vis.length) return;
+              shown += vis.length;
+              html += sectionHTML(cat.label || cat.id, vis.map(toolCard).join(""));
+            });
+
+            var orphans = (data.tools || []).filter(function (t) {
+              return !known[t.type] && matches(state.text, t) &&
+                (state.status === "all" || (isLive(t) ? "live" : "soon") === state.status);
+            });
+            if (orphans.length) {
+              shown += orphans.length;
+              html += sectionHTML("أدوات من غير قسم", orphans.map(toolCard).join(""));
+            }
+          }
+
+          if (errors.files) {
+            html += '<section class="group"><h2 class="section-title">كتب الثانوية العامة</h2>' +
+              errorHTML("مش قادر أحمّل الملفات", "الملف " + FILES_URL + " مش موجود أو فيه غلطة في الصيغة.") + "</section>";
+          } else {
+            var files = (data.files || []).filter(function (f) { return matches(state.text, f); });
+            if (files.length) {
+              html += '<section class="group"><h2 class="section-title">كتب الثانوية العامة</h2><div class="files">' +
+                files.map(fileRow).join("") + "</div></section>";
+            }
+          }
+
+          content.innerHTML = html || '<p class="loading">مفيش حاجة تتعرض.</p>';
+          el("empty").hidden = shown > 0 || !!errors.tools || !state.text;
+
+          var total = (data.tools || []).length;
+          var live = (data.tools || []).filter(isLive).length;
+          var noun = (total >= 3 && total <= 10) ? " أدوات" : " أداة";
+          el("countChip").textContent = toArabic(total) + noun + " · " + toArabic(live) + " شغالة";
+        }
 
         function toArabic(n) {
           return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
         }
 
-        var state = { text: "", status: "all" };
-
-        function apply() {
-          var shown = 0;
-          cards.forEach(function (card) {
-            var okStatus = state.status === "all" || card.dataset.status === state.status;
-            var hay = (card.dataset.search || "") + " " + card.textContent;
-            var okText = !state.text || hay.toLowerCase().indexOf(state.text) !== -1;
-            var ok = okStatus && okText;
-            card.hidden = !ok;
-            if (ok) shown++;
+        function cleanTools(list) {
+          return (list || []).filter(function (t) {
+            return t && typeof t === "object" && t.id && t.name && t.type &&
+              (t.status === "live" || t.status === "soon");
+          }).map(function (t) {
+            return {
+              id: String(t.id), name: String(t.name), desc: t.desc ? String(t.desc) : "",
+              type: String(t.type), status: t.status, url: t.url ? String(t.url) : "",
+              icon: t.icon ? String(t.icon) : ""
+            };
           });
-          groups.forEach(function (g) {
-            var any = g.querySelectorAll(".card:not([hidden])").length > 0;
-            g.hidden = !any;
-          });
-          empty.classList.toggle("show", shown === 0);
         }
 
-        q.addEventListener("input", function () {
-          state.text = q.value.trim().toLowerCase();
-          apply();
+        function getJSON(url) {
+          return fetch(url, { cache: "no-store" }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          });
+        }
+
+        function boot() {
+          var pTools = getJSON(TOOLS_URL).then(function (d) {
+            if (!d || !Array.isArray(d.tools)) throw new Error("no tools array");
+            data.tools = cleanTools(d.tools);
+            data.categories = Array.isArray(d.categories) ? d.categories.filter(function (c) { return c && c.id; }) : [];
+          }).catch(function (e) { errors.tools = e; });
+
+          var pFiles = getJSON(FILES_URL).then(function (d) {
+            if (!d || !Array.isArray(d.files)) throw new Error("no files array");
+            data.files = d.files.filter(function (f) { return f && f.id && f.name && f.url; });
+          }).catch(function (e) { errors.files = e; });
+
+          Promise.all([pTools, pFiles]).then(render, render);
+        }
+
+        el("q").addEventListener("input", function () {
+          state.text = norm(el("q").value);
+          render();
         });
 
-        chips.forEach(function (chip) {
+        Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (chip) {
           chip.addEventListener("click", function () {
-            state.status = chip.dataset.filter;
-            chips.forEach(function (c) {
+            state.status = chip.getAttribute("data-filter");
+            Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (c) {
               c.setAttribute("aria-pressed", String(c === chip));
             });
-            apply();
+            render();
           });
         });
+
+        boot();
       })();
     </script>
   </body>
