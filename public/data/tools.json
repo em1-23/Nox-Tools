@@ -1,20 +1,8 @@
 {
   "categories": [
-    {
-      "id": "mine",
-      "label": "أدواتي",
-      "order": 1
-    },
-    {
-      "id": "students",
-      "label": "أدوات الطلاب والمدرسين",
-      "order": 2
-    },
-    {
-      "id": "dev",
-      "label": "أدوات المبرمجين",
-      "order": 3
-    }
+    { "id": "mine", "label": "أدواتي", "order": 1 },
+    { "id": "students", "label": "أدوات الطلاب والمدرسين", "order": 2 },
+    { "id": "dev", "label": "أدوات المبرمجين", "order": 3 }
   ],
   "tools": [
     {
@@ -148,14 +136,6 @@
       "type": "students",
       "status": "soon",
       "icon": "attendance"
-    },
-    {
-      "id": "test-tool",
-      "name": "أداة تجريبية",
-      "desc": "اختبار إضافة أداة من غير كود.",
-      "type": "dev",
-      "status": "soon",
-      "icon": "hub"
     }
   ]
 }
