@@ -44,7 +44,7 @@
       "desc": "الموقع الأساسي: كل الأدوات في مكان واحد.",
       "status": "live",
       "url": null,
-      "icon": "hub"
+      "icon": "circle-nodes"
     },
     {
       "id": "students",
@@ -52,7 +52,7 @@
       "desc": "أدوات الطلاب والمدرسين: مراجعة، درجات، خطط.",
       "status": "soon",
       "url": null,
-      "icon": "notebook"
+      "icon": "book-open"
     },
     {
       "id": "dev",
@@ -68,7 +68,7 @@
       "desc": "أدوات الملفات: PDF، CSV، ضغط وتشفير.",
       "status": "soon",
       "url": null,
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "photos",
@@ -95,7 +95,7 @@
       "type": "mine",
       "status": "live",
       "url": "https://nox-pomodoro.melngar650.workers.dev/",
-      "icon": "timer"
+      "icon": "clock"
     },
     {
       "id": "whiteboard",
@@ -154,7 +154,7 @@
       "desc": "نسخة جديدة من مركز الأدوات، لسه في أولها.",
       "type": "mine",
       "status": "soon",
-      "icon": "hub"
+      "icon": "circle-nodes"
     },
     {
       "id": "ultron",
@@ -170,7 +170,7 @@
       "desc": "سجّل غلطاتك وراجعها بفترات متباعدة.",
       "type": "students",
       "status": "soon",
-      "icon": "notebook"
+      "icon": "book-open"
     },
     {
       "id": "grades",
@@ -186,7 +186,7 @@
       "desc": "بطاقات سؤال وجواب للمراجعة السريعة.",
       "type": "students",
       "status": "soon",
-      "icon": "cards"
+      "icon": "clone"
     },
     {
       "id": "exam-timer",
@@ -194,7 +194,7 @@
       "desc": "امتحان بأقسام ووقت لكل قسم.",
       "type": "students",
       "status": "soon",
-      "icon": "exam-timer"
+      "icon": "stopwatch"
     },
     {
       "id": "planner",
@@ -202,7 +202,7 @@
       "desc": "جدول أسبوعي متوازن على أولوياتك.",
       "type": "students",
       "status": "soon",
-      "icon": "calendar"
+      "icon": "calendar-days"
     },
     {
       "id": "exam-paper",
@@ -210,7 +210,7 @@
       "desc": "ورقة امتحان جاهزة من بنك أسئلة.",
       "type": "students",
       "status": "soon",
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "attendance",
@@ -218,7 +218,7 @@
       "desc": "حضور ودرجات الفصل في مكان واحد.",
       "type": "students",
       "status": "soon",
-      "icon": "attendance"
+      "icon": "clipboard-check"
     },
     {
       "id": "grade-estimator",
@@ -242,7 +242,7 @@
       "desc": "ورقة قوانين قابلة للبحث.",
       "type": "students",
       "status": "soon",
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "periodic-table",
@@ -258,7 +258,7 @@
       "desc": "توليد أسئلة اختيار من متعدد من نص.",
       "type": "students",
       "status": "soon",
-      "icon": "notebook"
+      "icon": "book-open"
     },
     {
       "id": "revision-planner",
@@ -266,7 +266,7 @@
       "desc": "خطة مراجعة قبل الامتحان بالأيام.",
       "type": "students",
       "status": "soon",
-      "icon": "calendar"
+      "icon": "calendar-days"
     },
     {
       "id": "json-formatter",
@@ -314,7 +314,7 @@
       "desc": "توليد معرفات UUID دفعة واحدة.",
       "type": "dev",
       "status": "soon",
-      "icon": "hub"
+      "icon": "circle-nodes"
     },
     {
       "id": "hash-generator",
@@ -362,7 +362,7 @@
       "desc": "معاينة Markdown مباشرة.",
       "type": "dev",
       "status": "soon",
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "cron-builder",
@@ -370,7 +370,7 @@
       "desc": "بناء تعبير cron بالشرح.",
       "type": "dev",
       "status": "soon",
-      "icon": "calendar"
+      "icon": "calendar-days"
     },
     {
       "id": "timestamp",
@@ -378,7 +378,7 @@
       "desc": "تحويل التواريخ إلى Unix وبالعكس.",
       "type": "dev",
       "status": "soon",
-      "icon": "calendar"
+      "icon": "calendar-days"
     },
     {
       "id": "password-generator",
@@ -402,7 +402,7 @@
       "desc": "توليد QR لأي رابط أو نص.",
       "type": "dev",
       "status": "soon",
-      "icon": "hub"
+      "icon": "circle-nodes"
     },
     {
       "id": "svg-optimizer",
@@ -418,7 +418,7 @@
       "desc": "دمج عدة PDF في ملف واحد.",
       "type": "files",
       "status": "soon",
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "split-pdf",
@@ -426,7 +426,7 @@
       "desc": "تقسيم PDF لصفحات أو نطاقات.",
       "type": "files",
       "status": "soon",
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "compress-pdf",
@@ -434,7 +434,7 @@
       "desc": "ضغط PDF مع الحفاظ على الجودة.",
       "type": "files",
       "status": "soon",
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "pdf-to-images",
@@ -442,7 +442,7 @@
       "desc": "تحويل صفحات PDF لصور.",
       "type": "files",
       "status": "soon",
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "images-to-pdf",
@@ -450,7 +450,7 @@
       "desc": "تجميع صور في PDF واحد.",
       "type": "files",
       "status": "soon",
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "excel-to-json",
@@ -458,7 +458,7 @@
       "desc": "تحويل Excel/CSV إلى JSON.",
       "type": "files",
       "status": "soon",
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "csv-to-json",
@@ -466,7 +466,7 @@
       "desc": "تحويل CSV إلى JSON وبالعكس.",
       "type": "files",
       "status": "soon",
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "bulk-rename",
@@ -474,7 +474,7 @@
       "desc": "إعادة تسمية ملفات كثيرة بنمط واحد.",
       "type": "files",
       "status": "soon",
-      "icon": "hub"
+      "icon": "circle-nodes"
     },
     {
       "id": "zip-maker",
@@ -482,7 +482,7 @@
       "desc": "ضغط ملفات في ZIP وفكها.",
       "type": "files",
       "status": "soon",
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "file-hash",
@@ -538,7 +538,7 @@
       "desc": "كل مقاسات الأيقونة من صورة واحدة.",
       "type": "images",
       "status": "soon",
-      "icon": "hub"
+      "icon": "circle-nodes"
     },
     {
       "id": "watermark",
@@ -562,7 +562,7 @@
       "desc": "تحويل صورة أو أكثر إلى PDF.",
       "type": "images",
       "status": "soon",
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "meme-maker",
@@ -634,7 +634,7 @@
       "desc": "تحرير الترجمة وتعديل توقيتها.",
       "type": "video",
       "status": "soon",
-      "icon": "paper"
+      "icon": "file-lines"
     },
     {
       "id": "subtitle-burner",
