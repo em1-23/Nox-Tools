@@ -1,0 +1,141 @@
+{
+  "categories": [
+    { "id": "mine", "label": "أدواتي", "order": 1 },
+    { "id": "students", "label": "أدوات الطلاب والمدرسين", "order": 2 },
+    { "id": "dev", "label": "أدوات المبرمجين", "order": 3 }
+  ],
+  "tools": [
+    {
+      "id": "pomodoro",
+      "name": "Nox Pomodoro",
+      "desc": "مؤقت بومودورو مع مهام وتتبع إنجاز يومي.",
+      "type": "mine",
+      "status": "live",
+      "url": "https://nox-pomodoro.melngar650.workers.dev/",
+      "icon": "timer"
+    },
+    {
+      "id": "whiteboard",
+      "name": "Nox Whiteboard",
+      "desc": "سبورة رسم على المتصفح، بتنزيل PNG و PDF.",
+      "type": "mine",
+      "status": "live",
+      "url": "https://nox-whiteboard.melngar650.workers.dev/",
+      "icon": "pen"
+    },
+    {
+      "id": "profile",
+      "name": "NOX Profile",
+      "desc": "بورتفوليو: نبذة، مهارات، أعمال وتواصل.",
+      "type": "mine",
+      "status": "live",
+      "url": "https://noxprofile.vercel.app/",
+      "icon": "user"
+    },
+    {
+      "id": "code",
+      "name": "NOX Code",
+      "desc": "نسخة تانية من الموقع الشخصي بستايل مختلف.",
+      "type": "mine",
+      "status": "live",
+      "url": "https://the-n-ox.vercel.app/",
+      "icon": "code"
+    },
+    {
+      "id": "films",
+      "name": "NOX Films",
+      "desc": "واجهة تصفح أفلام بكروت وبحث وتفاصيل.",
+      "type": "mine",
+      "status": "soon",
+      "icon": "film"
+    },
+    {
+      "id": "gym",
+      "name": "NOX Gym",
+      "desc": "منصة جيم: برامج تمارين وطلب خطة مخصصة.",
+      "type": "mine",
+      "status": "soon",
+      "icon": "dumbbell"
+    },
+    {
+      "id": "company",
+      "name": "Nox Company",
+      "desc": "صفحة تعريف بشركة في صفحة واحدة.",
+      "type": "mine",
+      "status": "soon",
+      "icon": "building"
+    },
+    {
+      "id": "hub",
+      "name": "NoxHub",
+      "desc": "نسخة جديدة من مركز الأدوات، لسه في أولها.",
+      "type": "mine",
+      "status": "soon",
+      "icon": "hub"
+    },
+    {
+      "id": "ultron",
+      "name": "Ultron",
+      "desc": "مساعد ذكاء اصطناعي بيشتغل محلي على جهازك.",
+      "type": "mine",
+      "status": "soon",
+      "icon": "robot"
+    },
+    {
+      "id": "mistakes",
+      "name": "مفكرة الأخطاء",
+      "desc": "سجّل غلطاتك وراجعها بفترات متباعدة.",
+      "type": "students",
+      "status": "soon",
+      "icon": "notebook"
+    },
+    {
+      "id": "grades",
+      "name": "حاسبة المعدل الموزون",
+      "desc": "نسبة موزونة ومتوسط وتقدير في ثانية.",
+      "type": "students",
+      "status": "soon",
+      "icon": "percent"
+    },
+    {
+      "id": "flashcards",
+      "name": "بطاقات مراجعة",
+      "desc": "بطاقات سؤال وجواب للمراجعة السريعة.",
+      "type": "students",
+      "status": "soon",
+      "icon": "cards"
+    },
+    {
+      "id": "exam-timer",
+      "name": "مؤقت امتحان بأقسام",
+      "desc": "امتحان بأقسام ووقت لكل قسم.",
+      "type": "students",
+      "status": "soon",
+      "icon": "exam-timer"
+    },
+    {
+      "id": "planner",
+      "name": "مولّد جدول مذاكرة",
+      "desc": "جدول أسبوعي متوازن على أولوياتك.",
+      "type": "students",
+      "status": "soon",
+      "icon": "calendar"
+    },
+    {
+      "id": "exam-paper",
+      "name": "مولّد ورقة امتحان",
+      "desc": "ورقة امتحان جاهزة من بنك أسئلة.",
+      "type": "students",
+      "status": "soon",
+      "icon": "paper"
+    },
+    {
+      "id": "attendance",
+      "name": "سجل حضور ودرجات",
+      "desc": "حضور ودرجات الفصل في مكان واحد.",
+      "type": "students",
+      "status": "soon",
+      "icon": "attendance"
+    }
+  ]
+}
