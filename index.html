@@ -115,7 +115,14 @@
       }
       .search input::placeholder { color: #7f7887; }
       .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-      .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+      .filters {
+        display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+        scrollbar-width: none; -ms-overflow-style: none;
+      }
+      .filters::-webkit-scrollbar { display: none; }
+      .chip { flex: none; }
+      @media (min-width: 720px) { .filters { flex-wrap: wrap; overflow: visible; padding-bottom: 0; } }
+      .section-title .count { color: var(--accent); font-weight: 700; letter-spacing: 0; }
       .chip {
         font: inherit; font-size: .85rem; font-weight: 500;
         color: var(--muted); background: transparent;
@@ -251,11 +258,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="q" type="search" placeholder="ابحث باسم الأداة أو اللي بتعمله…" autocomplete="off" aria-label="بحث في الأدوات" />
         </label>
-        <div class="filters" role="group" aria-label="تصفية حسب الحالة">
-          <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
-          <button class="chip" data-filter="live" aria-pressed="false">شغالة</button>
-          <button class="chip" data-filter="soon" aria-pressed="false">قيد التطوير</button>
-        </div>
+        <div class="filters" id="filters" role="group" aria-label="تصفية الأدوات"></div>
       </div>
 
       <div id="content"><p class="loading">بتحمّل الأدوات…</p></div>
@@ -269,7 +272,7 @@
       </div>
     </footer>
 
-    <script>
+<script>
       (function () {
         "use strict";
 
@@ -300,7 +303,7 @@
         };
 
         var data = { categories: [], tools: [], files: [] };
-        var state = { text: "", status: "all" };
+        var state = { text: "", filter: "all" };
         var errors = { tools: null, files: null };
 
         function el(id) { return document.getElementById(id); }
@@ -321,6 +324,10 @@
             .replace(/ئ/g, "ي")
             .replace(/\s+/g, " ")
             .trim();
+        }
+
+        function toArabic(n) {
+          return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
         }
 
         function svg(name, size) {
@@ -355,23 +362,66 @@
           "</div>";
         }
 
-        function sectionHTML(label, inner) {
-          return '<section class="group"><h2 class="section-title">' + esc(label) + '</h2><div class="grid">' + inner + "</div></section>";
+        function sectionHTML(label, count, inner) {
+          return '<section class="group"><h2 class="section-title">' + esc(label) +
+            ' <span class="count">· ' + toArabic(count) + "</span></h2>" +
+            '<div class="grid">' + inner + "</div></section>";
         }
 
         function errorHTML(title, detail) {
           return '<div class="dataerr"><b>' + esc(title) + "</b>" + esc(detail) + "</div>";
         }
 
-        function matches(text, item) {
+        function matches(item) {
           if (!state.text) return true;
           return norm(item.name + " " + item.desc + " " + item.id).indexOf(state.text) !== -1;
+        }
+
+        function statusMatch(t) {
+          if (state.filter === "live") return isLive(t);
+          if (state.filter === "soon") return !isLive(t);
+          return true;
+        }
+
+        function catMatch(catId) {
+          if (state.filter.indexOf("cat:") !== 0) return true;
+          return state.filter.slice(4) === catId;
+        }
+
+        function sortedCats() {
+          return (data.categories || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+        }
+
+        function buildChips() {
+          var box = el("filters");
+          if (!box) return;
+          var chips = [
+            { v: "all", l: "الكل" },
+            { v: "live", l: "شغالة" },
+            { v: "soon", l: "قيد التطوير" }
+          ];
+          sortedCats().forEach(function (c) { chips.push({ v: "cat:" + c.id, l: c.label || c.id }); });
+
+          box.innerHTML = chips.map(function (c) {
+            return '<button class="chip" type="button" data-filter="' + esc(c.v) + '" aria-pressed="' +
+              (state.filter === c.v ? "true" : "false") + '">' + esc(c.l) + "</button>";
+          }).join("");
+
+          Array.prototype.forEach.call(box.querySelectorAll(".chip"), function (chip) {
+            chip.addEventListener("click", function () {
+              state.filter = chip.getAttribute("data-filter");
+              Array.prototype.forEach.call(box.querySelectorAll(".chip"), function (c) {
+                c.setAttribute("aria-pressed", String(c === chip));
+              });
+              render();
+            });
+          });
         }
 
         function render() {
           var content = el("content");
           var html = "";
-          var cats = (data.categories || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+          var cats = sortedCats();
           var known = {};
           var shown = 0;
 
@@ -384,21 +434,19 @@
               if (!cat || !cat.id) return;
               known[cat.id] = true;
               var vis = (data.tools || []).filter(function (t) {
-                return t.type === cat.id && matches(state.text, t) &&
-                  (state.status === "all" || (isLive(t) ? "live" : "soon") === state.status);
+                return t.type === cat.id && matches(t) && statusMatch(t) && catMatch(cat.id);
               });
               if (!vis.length) return;
               shown += vis.length;
-              html += sectionHTML(cat.label || cat.id, vis.map(toolCard).join(""));
+              html += sectionHTML(cat.label || cat.id, vis.length, vis.map(toolCard).join(""));
             });
 
             var orphans = (data.tools || []).filter(function (t) {
-              return !known[t.type] && matches(state.text, t) &&
-                (state.status === "all" || (isLive(t) ? "live" : "soon") === state.status);
+              return !known[t.type] && matches(t) && statusMatch(t) && catMatch(t.type);
             });
             if (orphans.length) {
               shown += orphans.length;
-              html += sectionHTML("أدوات من غير قسم", orphans.map(toolCard).join(""));
+              html += sectionHTML("أدوات من غير قسم", orphans.length, orphans.map(toolCard).join(""));
             }
           }
 
@@ -406,8 +454,8 @@
             html += '<section class="group"><h2 class="section-title">كتب الثانوية العامة</h2>' +
               errorHTML("مش قادر أحمّل الملفات", "الملف " + FILES_URL + " مش موجود أو فيه غلطة في الصيغة.") + "</section>";
           } else {
-            var files = (data.files || []).filter(function (f) { return matches(state.text, f); });
-            if (files.length) {
+            var files = (data.files || []).filter(matches);
+            if (files.length && state.filter.indexOf("cat:") !== 0) {
               html += '<section class="group"><h2 class="section-title">كتب الثانوية العامة</h2><div class="files">' +
                 files.map(fileRow).join("") + "</div></section>";
             }
@@ -420,10 +468,6 @@
           var live = (data.tools || []).filter(isLive).length;
           var noun = (total >= 3 && total <= 10) ? " أدوات" : " أداة";
           el("countChip").textContent = toArabic(total) + noun + " · " + toArabic(live) + " شغالة";
-        }
-
-        function toArabic(n) {
-          return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
         }
 
         function cleanTools(list) {
@@ -458,22 +502,18 @@
             data.files = d.files.filter(function (f) { return f && f.id && f.name && f.url; });
           }).catch(function (e) { errors.files = e; });
 
-          Promise.all([pTools, pFiles]).then(render, render);
+          Promise.all([pTools, pFiles]).then(function () {
+            buildChips();
+            render();
+          }, function () {
+            buildChips();
+            render();
+          });
         }
 
         el("q").addEventListener("input", function () {
           state.text = norm(el("q").value);
           render();
-        });
-
-        Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (chip) {
-          chip.addEventListener("click", function () {
-            state.status = chip.getAttribute("data-filter");
-            Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (c) {
-              c.setAttribute("aria-pressed", String(c === chip));
-            });
-            render();
-          });
         });
 
         boot();
