@@ -3,32 +3,88 @@
     {
       "id": "mine",
       "label": "أدواتي",
-      "order": 1
+      "order": 1,
+      "family": "mine"
     },
     {
       "id": "students",
       "label": "أدوات الطلاب والمدرسين",
-      "order": 2
+      "order": 2,
+      "family": "students"
     },
     {
       "id": "dev",
       "label": "أدوات المبرمجين",
-      "order": 3
+      "order": 3,
+      "family": "dev"
     },
     {
       "id": "files",
       "label": "أدوات الملفات",
-      "order": 4
+      "order": 4,
+      "family": "files"
     },
     {
       "id": "images",
       "label": "أدوات الصور",
-      "order": 5
+      "order": 5,
+      "family": "photos"
     },
     {
       "id": "video",
       "label": "أدوات الفيديو",
-      "order": 6
+      "order": 6,
+      "family": "video"
+    }
+  ],
+  "families": [
+    {
+      "id": "mine",
+      "name": "Nox Tools",
+      "desc": "الموقع الأساسي: كل الأدوات في مكان واحد.",
+      "status": "live",
+      "url": null,
+      "icon": "hub"
+    },
+    {
+      "id": "students",
+      "name": "Nox Study",
+      "desc": "أدوات الطلاب والمدرسين: مراجعة، درجات، خطط.",
+      "status": "soon",
+      "url": null,
+      "icon": "notebook"
+    },
+    {
+      "id": "dev",
+      "name": "Nox Dev",
+      "desc": "أدوات المبرمجين: JSON، ترميز، اختبارات، توليد.",
+      "status": "soon",
+      "url": null,
+      "icon": "code"
+    },
+    {
+      "id": "files",
+      "name": "Nox Files",
+      "desc": "أدوات الملفات: PDF، CSV، ضغط وتشفير.",
+      "status": "soon",
+      "url": null,
+      "icon": "paper"
+    },
+    {
+      "id": "photos",
+      "name": "Nox Photos",
+      "desc": "أدوات الصور: ضغط، تحويل، قص، فافيكون.",
+      "status": "soon",
+      "url": null,
+      "icon": "pen"
+    },
+    {
+      "id": "video",
+      "name": "Nox Films",
+      "desc": "أدوات الفيديو والمونتاج: قص، ضغط، ترجمة.",
+      "status": "soon",
+      "url": null,
+      "icon": "film"
     }
   ],
   "tools": [
