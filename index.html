@@ -26,6 +26,8 @@
     <meta name="twitter:description" content="١٦ أداة ويب عربية مجانية: بومودورو، سبورة، بورتفوليو، وأدوات للطلاب والمدرسين. كلها من المتصفح." />
     <meta name="twitter:image" content="https://nox-tools.melngar650.workers.dev/og.png" />
     <meta name="twitter:image:alt" content="NOX Tools — ١٦ أداة في مكان واحد" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -307,28 +309,38 @@
         var TOOLS_URL = "/data/tools.json";
         var FILES_URL = "/data/files.json";
 
-        var ICONS = {
-          timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
-          pen: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
-          user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
-          code: '<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>',
-          film: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 15h5M17 15h5"/>',
-          dumbbell: '<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
-          building: '<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/>',
-          hub: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
-          robot: '<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01M9 17h6"/>',
-          notebook: '<path d="M4 4h11l5 5v11H4z"/><path d="M9 15l2 2 4-4"/>',
-          percent: '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
-          cards: '<rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/>',
-          "exam-timer": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 5V2"/>',
-          calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-          paper: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
-          attendance: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 11h.01M13 11h.01M9 16h.01M13 16h.01"/>',
-          book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5V21h16"/>',
-          _external: '<path d="M15 5H5v14h14v-10M13 11l7-7M15 3h6v6"/>',
-          _download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
-          _default: '<rect x="4" y="4" width="16" height="16" rx="4"/>'
-        };
+        var FA_FALLBACK = "circle-question";
+
+        function faName(n) {
+          var v = String(n == null ? "" : n).toLowerCase().trim()
+            .replace(/^fa[srlbd]?[-\s]+/, "")
+            .replace(/[^a-z0-9-]/g, "");
+          return v || FA_FALLBACK;
+        }
+
+        function fa(name, size) {
+          return '<i class="fa-solid fa-' + faName(name) + '" aria-hidden="true" style="font-size:' + size + 'px"></i>';
+        }
+
+        function faLoaded() {
+          var probe = document.createElement("i");
+          probe.className = "fa-solid fa-clock";
+          probe.style.cssText = "position:absolute;left:-9999px;top:0";
+          document.body.appendChild(probe);
+          var c = window.getComputedStyle(probe, "::before").content;
+          probe.parentNode.removeChild(probe);
+          return !!c && c !== "none" && c !== "normal" && c !== '""';
+        }
+
+        function fixIcons(root) {
+          if (!root || !faLoaded()) return;
+          Array.prototype.forEach.call(root.querySelectorAll("i.fa-solid"), function (i) {
+            var c = window.getComputedStyle(i, "::before").content;
+            if (!c || c === "none" || c === "normal" || c === '""') {
+              i.className = "fa-solid fa-" + FA_FALLBACK;
+            }
+          });
+        }
 
         var data = { categories: [], families: [], tools: [], files: [] };
         var state = { text: "", filter: "all" };
@@ -358,11 +370,6 @@
           return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
         }
 
-        function svg(name, size) {
-          var path = ICONS[name] || ICONS._default;
-          return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + "</svg>";
-        }
-
         function isLive(t) { return t.status === "live" && !!t.url; }
 
         function toolCard(t) {
@@ -371,10 +378,10 @@
             ? '<span class="pill live">شغالة</span>'
             : '<span class="pill dev">قيد التطوير</span>';
           var foot = live
-            ? '<a class="open" href="' + esc(t.url) + '" target="_blank" rel="noopener">افتح' + svg("_external", 13) + "</a>"
+            ? '<a class="open" href="' + esc(t.url) + '" target="_blank" rel="noopener">افتح' + fa("arrow-up-right-from-square", 12) + "</a>"
             : '<span class="soon">لسه مش منشور</span>';
           return '<article class="card" data-status="' + (live ? "live" : "soon") + '">' +
-            '<div class="card-top"><span class="ico">' + svg(t.icon, 20) + "</span>" + pill + "</div>" +
+            '<div class="card-top"><span class="ico">' + fa(t.icon, 18) + "</span>" + pill + "</div>" +
             "<h3>" + esc(t.name) + "</h3>" +
             "<p>" + esc(t.desc) + "</p>" +
             '<div class="card-foot">' + foot + "</div>" +
@@ -384,14 +391,14 @@
         function fileRow(f) {
           var size = f.size ? ' · <span class="size">' + esc(f.size) + "</span>" : "";
           return '<div class="book">' +
-            '<span class="ico">' + svg("book", 22) + "</span>" +
+            '<span class="ico">' + fa("book", 20) + "</span>" +
             '<div class="book-body"><strong>' + esc(f.name) + "</strong><span>" + esc(f.desc) + size + "</span></div>" +
-            '<a class="open" href="' + esc(f.url) + '" download>تحميل' + svg("_download", 13) + "</a>" +
+            '<a class="open" href="' + esc(f.url) + '" download>تحميل' + fa("download", 12) + "</a>" +
           "</div>";
         }
 
         function sectionHTML(label, count, inner, iconName) {
-          var ico = iconName ? '<span class="fam-ico">' + svg(iconName, 16) + "</span>" : "";
+          var ico = iconName ? '<span class="fam-ico">' + fa(iconName, 13) + "</span>" : "";
           return '<section class="group"><h2 class="section-title">' + ico + esc(label) +
             ' <span class="count">· ' + toArabic(count) + "</span></h2>" +
             '<div class="grid">' + inner + "</div></section>";
@@ -412,7 +419,7 @@
           box.innerHTML = fams.map(function (f) {
             var isLiveFam = f.status === "live";
             var live = isLiveFam && !!f.url;
-            var inner = '<div class="family-top"><span class="ico">' + svg(f.icon, 20) + "</span>" +
+            var inner = '<div class="family-top"><span class="ico">' + fa(f.icon, 18) + "</span>" +
               (isLiveFam ? '<span class="pill live">شغالة</span>' : '<span class="pill dev">قيد التطوير</span>') + "</div>" +
               "<strong>" + esc(f.name) + "</strong>" +
               '<span class="desc">' + esc(f.desc || "") + "</span>";
@@ -420,6 +427,7 @@
               ? '<a class="family" href="' + esc(f.url) + '" target="_blank" rel="noopener">' + inner + "</a>"
               : '<div class="family">' + inner + "</div>";
           }).join("");
+          fixIcons(box);
         }
 
         function errorHTML(title, detail) {
@@ -516,6 +524,7 @@
           }
 
           content.innerHTML = html || '<p class="loading">مفيش حاجة تتعرض.</p>';
+          fixIcons(content);
           el("empty").hidden = shown > 0 || !!errors.tools || !state.text;
 
           var total = (data.tools || []).length;
