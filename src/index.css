@@ -6,7 +6,7 @@
   --MainFamily: "Tajawal";
   --SecoundFamily: "Edu VIC WA NT Hand";
   --ThirdFamily: "Bonheur Royale";
-  --SecialColor:#fca311;
+  --SecialColor: #fca311;
 }
 
 html {
@@ -14,5 +14,68 @@ html {
   color: var(--Color);
   font-family: var(--MainFamily);
   font-size: 15px;
+
+  & a,
+  & Link,
+  & ul {
+    list-style: none;
+    color: var(--Color);
+    font-size: 20px;
+    text-decoration: none;
+    display: inline-block;
+  }
 }
 
+.LeftSlider {
+  position: fixed;
+  top: 50%;
+  translate: 0 -50%;
+  width: 250px;
+  left: 0;
+  box-shadow: 1px 1px 10px .1px #ffffff0f;
+  border-radius: 0 1rem 1rem 0;
+  height: calc(100% - (12px * 2));
+  padding: 10px;
+
+  ul {
+    font-weight: bolder;
+    padding-left: 50px;
+  }
+}
+
+.SliderTwo {
+  width: calc(100% - (285px + 10px * 2));
+  position: absolute;
+  padding: 0 10px;
+  left: 275px;
+  direction: rtl;
+
+  & .Av{
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    gap: 1em;
+    & .Download{
+      display: inline-flex;
+      align-items: center;
+      gap: 1em;
+      justify-content: right;
+      width: auto;
+      padding: 0 5px;
+      i.fa-solid{
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--SecialColor);
+        color: var(--BackgroundColor);
+        border-radius: 50%;
+      }
+      span{
+        display: inline-block;
+        margin-top: 5px;    
+      }
+    }
+  }
+}
